@@ -1,6 +1,6 @@
 import asyncio
 from typing import List
-from duckduckgo_search import DDGS
+import wikipedia
 from pydantic import BaseModel
 from .base import BaseTool
 from ..schemas.tool_schemas import SearchInput, SearchOutput, SearchResult
@@ -11,7 +11,6 @@ import re
 class WebSearchTool(BaseTool):
     def __init__(self):
         super().__init__("web_search")
-        self.ddgs = DDGS()
 
     async def execute(self, input_data: SearchInput) -> SearchOutput:
         try:
@@ -32,19 +31,22 @@ class WebSearchTool(BaseTool):
 
     def _search_sync(self, query: str, max_results: int) -> List[SearchResult]:
         try:
-            results = self.ddgs.text(query, max_results=max_results)
+            search_results = wikipedia.search(query, results=max_results)
             parsed = []
-            for r in results:
-                body = html.unescape(r.get("body", ""))
-                body = re.sub(r"<[^>]+>", "", body)
-                body = body[:1024].strip()
-                parsed.append(
-                    SearchResult(
-                        title=r.get("title", "N/A"),
-                        link=r.get("href", "N/A"),
-                        body=body,
+
+            for title in search_results:
+                try:
+                    page = wikipedia.page(title, auto_suggest=False)
+                    body = page.summary[:1024].strip()
+                    parsed.append(
+                        SearchResult(
+                            title=page.title,
+                            link=page.url,
+                            body=body,
+                        )
                     )
-                )
+                except (wikipedia.exceptions.DisambiguationError, wikipedia.exceptions.PageError, Exception):
+                    continue
 
             if not parsed:
                 parsed = self._mock_results(query, max_results)
