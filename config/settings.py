@@ -11,7 +11,7 @@ class Settings:
     SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
     DATABASE_PATH = os.getenv("DATABASE_PATH", "data/agent.db")
     LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
-    MAX_MEMORY_MB = int(os.getenv("MAX_MEMORY_MB", "60"))
+    MAX_MEMORY_MB = int(os.getenv("MAX_MEMORY_MB", "250"))
 
 
 settings = Settings()

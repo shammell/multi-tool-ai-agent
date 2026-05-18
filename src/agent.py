@@ -6,9 +6,17 @@ from .utils import get_logger
 
 logger = get_logger(__name__)
 
+try:
+    from config.settings import settings
+    DEFAULT_MAX_MEMORY = settings.MAX_MEMORY_MB
+except ImportError:
+    DEFAULT_MAX_MEMORY = 250
+
 
 class MultiToolAgent:
-    def __init__(self, max_memory_mb: int = 60):
+    def __init__(self, max_memory_mb: int = None):
+        if max_memory_mb is None:
+            max_memory_mb = DEFAULT_MAX_MEMORY
         self.orchestrator = Orchestrator(max_memory_mb)
         self.tools = {}
         self._initialize_tools()

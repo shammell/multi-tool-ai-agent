@@ -5,6 +5,12 @@ import io
 from src.agent import MultiToolAgent
 from src.schemas.agent_schemas import AgentRequest
 
+try:
+    from config.settings import settings
+    MAX_MEMORY_MB = settings.MAX_MEMORY_MB
+except ImportError:
+    MAX_MEMORY_MB = 250
+
 if sys.platform == "win32":
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 
@@ -14,7 +20,7 @@ async def demo_workflow():
     print("Multi-Tool Agent - Interactive Demo")
     print("=" * 70)
 
-    agent = MultiToolAgent(max_memory_mb=60)
+    agent = MultiToolAgent(max_memory_mb=MAX_MEMORY_MB)
 
     print("\n[1] PARALLEL WORKFLOW: Search + Database Insert")
     print("-" * 70)

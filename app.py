@@ -6,6 +6,12 @@ from src.agent import MultiToolAgent
 from src.schemas.agent_schemas import AgentRequest
 from src.utils import get_memory_usage
 
+try:
+    from config.settings import settings
+    MAX_MEMORY_MB = settings.MAX_MEMORY_MB
+except ImportError:
+    MAX_MEMORY_MB = 250
+
 st.set_page_config(
     page_title="Multi-Tool Agent",
     page_icon="🤖",
@@ -18,7 +24,7 @@ st.markdown("Orchestrate web search, database persistence, and email notificatio
 
 @st.cache_resource
 def get_agent():
-    return MultiToolAgent(max_memory_mb=60)
+    return MultiToolAgent(max_memory_mb=MAX_MEMORY_MB)
 
 agent = get_agent()
 
