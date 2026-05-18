@@ -1,0 +1,17 @@
+/caveman
+/plan
+
+Act as a PhD-level AI Orchestration Engineer. We are building a production-grade "Multi-Tool Agent" from scratch inside a clean directory. Before writing any code, formulate a top-notch execution plan.
+
+### Core System Requirements (Intermediate Task 1):
+1. Web Search Tool: Implement an asynchronous web search tool using a lightweight, zero-cost API wrapper (e.g., duckduckgo-search) that sanitizes and extracts clean, relevant text snippets.
+2. Database Persistence Tool: Implement an asynchronous local relational layer (using sqlite3 with an async wrapper) to safely store extracted data, session history, or execution logs with zero external server dependencies.
+3. Email Dispatch Tool: Implement a secure email notification module using Python's built-in smtplib/email package, capable of handling MIME messages and secure SMTP authentication.
+4. Orchestration & Sequential Chain: The agent must support parallel and sequential tool calling (e.g., search the web for a topic, save the summary to the database, and email the structured report to a recipient in a single operational loop).
+5. Schema Enforcement: Enforce strict Pydantic v2 schemas for all tool inputs, outputs, and final agent JSON payloads.
+
+### Resource & Hardware Constraints:
+- Host environment is memory-optimized. Total operational RAM footprint must remain under 60MB.
+- Maximize the use of standard libraries (like smtplib and sqlite3) to avoid bloat and heavy third-party dependencies.
+
+Generate the file structure, complete dependency analysis, and phase-by-phase testing strategy now. Wait for my confirmation before writing the code files.
