@@ -47,11 +47,21 @@ cp config/.env.example .env
 # Edit .env with your SMTP credentials (optional for demo)
 ```
 
-### 3. Run Demo
+### 3. Run CLI Demo
 
 ```bash
 python main.py
 ```
+
+### 4. Run Web Dashboard (Streamlit)
+
+```bash
+streamlit run app.py
+```
+
+Opens browser at: `http://localhost:8501`
+
+For detailed dashboard docs, see [APP_DOCS.md](APP_DOCS.md)
 
 ## Workflows
 
